@@ -34,7 +34,7 @@
     "reply_cap_tokens": "4,096 per model reply; 16,384 for nemotron-3-nano-reasoning-on",
     "tool_retrieval": "text-embedding-3-small (1,536 dimensions), TOP_SERVERS 5, TOP_TOOLS 3",
     "tool_servers": "the benchmark's MCP servers, with packages pinned to their versions from the benchmark's release period, except 12306-mcp and HowToCook-MCP, which are pinned to later versions",
-    "connector_repairs": "several tool connectors were repaired so that the tools work as intended, among them the web search transport, the map backend, the train-ticket connection and the units of the exchange-rate tool; no tool's name, inputs or outputs were changed",
+    "connector_repairs": "We used the benchmark's tool servers with compatibility adjustments to support the evaluation environment.",
     "judge": "the benchmark's evaluator (LiveMCPEval) prompt with Kimi-K2.6 (moonshotai/kimi-k2.6, Parasail via OpenRouter), temperature 0, five votes per task",
     "score": "a task succeeds if at least three of the five votes are positive; the score is the share of the 95 tasks that succeed",
     "runs": {

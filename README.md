@@ -11,7 +11,7 @@ This repository holds the per-task scores and run settings behind MatrAIx's eval
 |---|---|
 | `per_task_scores.csv` | One row per run, benchmark, setup and task: 8,721 rows (3 runs × 9 setups × 323 tasks) |
 | `run_settings.json` | Endpoint version, base models, benchmark versions, agent, user simulator, judge, and the seed of each τ²-Bench run |
-| `check_scores.py` | Recomputes the report's per-run scores and three-run means from `per_task_scores.csv` |
+| `check_scores.py` | Recomputes per-run scores, three-run means and differences from `per_task_scores.csv` |
 
 Columns of `per_task_scores.csv`:
 
@@ -39,7 +39,7 @@ Columns of `per_task_scores.csv`:
 ## Correspondence with the final report
 
 - **Table 4** (per-run scores): the score of a run is the mean of `score` over the tasks of that run, benchmark and setup (114 for each τ²-Bench domain, 95 for LiveMCPBench), in percent.
-- **Table 1** (scores): each value is the mean of the three run scores. The difference is the setup with PLVR minus the base model with reasoning on. The 95% confidence intervals are bootstrap intervals over tasks (10,000 resamples), paired by task for differences.
+- **Table 1** shows the mean of three runs for each setup. The difference is the mean with PLVR minus the mean for the base model with reasoning on. We estimated 95% confidence intervals using 10,000 bootstrap resamples of tasks, pairing the two setups by task for differences. The intervals may vary slightly across independent computations.
 - **Table 2** (settings): see `run_settings.json`.
 
 To check the numbers:
@@ -48,6 +48,6 @@ To check the numbers:
 python3 check_scores.py
 ```
 
-The output matches Tables 1 and 4 of the final report.
+The script reproduces the per-run scores, three-run means and differences reported in Tables 1 and 4 of the final report. It does not compute confidence intervals.
 
 Full conversation traces and endpoint addresses are not included.
