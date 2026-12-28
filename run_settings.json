@@ -1,0 +1,50 @@
+{
+  "configurations": {
+    "endpoint_version": "v0.1 for all three configurations on all three benchmarks",
+    "access": "CoreThink's hosted endpoints, called through their API as black boxes; endpoint addresses are not published",
+    "setups": {
+      "nemotron-3-nano-with-plvr": "Nemotron 3 Nano with PLVR, as designated by CoreThink",
+      "nemotron-3-super-with-plvr": "Nemotron 3 Super with PLVR, as designated by CoreThink",
+      "nemotron-3.5-lightning-with-plvr": "Nemotron 3.5 Lightning with PLVR, as designated by CoreThink",
+      "nemotron-3-nano-reasoning-on": "nvidia/nemotron-3-nano-30b-a3b (Nebius via OpenRouter), reasoning on",
+      "nemotron-3-nano-reasoning-off": "nvidia/nemotron-3-nano-30b-a3b (Nebius via OpenRouter), reasoning off",
+      "nemotron-3-super-reasoning-on": "Nemotron 3 Super (Tinker), reasoning on",
+      "nemotron-3-super-reasoning-off": "Nemotron 3 Super (Tinker), reasoning off",
+      "nemotron-3.5-lightning-reasoning-on": "Nemotron 3.5 Lightning (Tinker), reasoning on",
+      "nemotron-3.5-lightning-reasoning-off": "Nemotron 3.5 Lightning (Tinker), reasoning off"
+    }
+  },
+  "tau2_bench": {
+    "version": "1.0.1",
+    "commit": "fc0055dc4e0a316c3f83133267fbd6faaa770992",
+    "domains": {"retail": 114, "telecom": 114},
+    "agent": "default agent and tools, temperature 0",
+    "user_simulator": "GPT-4.1 (gpt-4.1-2025-04-14), temperature 0",
+    "score": "the benchmark's reward (0 or 1), averaged over the 114 tasks of each domain",
+    "runs": {
+      "1": {"seed": 626729, "note": "the user simulator was called either directly from OpenAI or through OpenRouter with OpenAI as the only provider"},
+      "2": {"seed": 373753, "note": "user simulator called directly from OpenAI"},
+      "3": {"seed": 361454, "note": "user simulator called directly from OpenAI"}
+    }
+  },
+  "livemcpbench": {
+    "commit": "36a51a1065dda49c1e503b87edf33a1e0b331a74",
+    "tasks": 95,
+    "agent": "the benchmark's MCP Copilot agent with its default settings, except for tool retrieval (below)",
+    "reply_cap_tokens": "4,096 per model reply; 16,384 for nemotron-3-nano-reasoning-on",
+    "tool_retrieval": "text-embedding-3-small (1,536 dimensions), TOP_SERVERS 5, TOP_TOOLS 3",
+    "tool_servers": "the benchmark's MCP servers, with packages pinned to their versions from the benchmark's release period, except 12306-mcp and HowToCook-MCP, which are pinned to later versions",
+    "connector_repairs": "several tool connectors were repaired so that the tools work as intended, among them the web search transport, the map backend, the train-ticket connection and the units of the exchange-rate tool; no tool's name, inputs or outputs were changed",
+    "judge": "the benchmark's evaluator (LiveMCPEval) prompt with Kimi-K2.6 (moonshotai/kimi-k2.6, Parasail via OpenRouter), temperature 0, five votes per task",
+    "score": "a task succeeds if at least three of the five votes are positive; the score is the share of the 95 tasks that succeed",
+    "runs": {
+      "1": {"note": "task 80bb6782-58c0-4d5e-9022-5173be685833 is scored on an attempt made after the exchange-rate tool was repaired"},
+      "2": {"note": "all connector repairs in place from the start"},
+      "3": {"note": "same tool setup as run 2"}
+    }
+  },
+  "scoring_rules": [
+    "A task whose run ends with an error counts as a failure.",
+    "No task is excluded."
+  ]
+}
